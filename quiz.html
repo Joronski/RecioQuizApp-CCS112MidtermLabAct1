@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RECIO | Web Development Quiz</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <!-- External CSS Implemented -->
+        <link rel="stylesheet" href="quiz.css">
+    </head>
+    <body>
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <i class="fas fa-sun theme-icon sun-icon"></i>
+            <i class="fas fa-moon theme-icon moon-icon"></i>
+        </button>
+
+        <!-- Welcome Screen / Main Menu -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="container-wide">
+                <div class="welcome-header">
+                    <div class="brand">
+                        <div class="brand-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h1>Recio's Web Development Quiz</h1>
+                        <p class="brand-tagline">Test your knowledge and track your progress</p>
+                    </div>
+                </div>
+
+                <div class="main-content">
+                    <div class="left-section">
+                        <div class="quiz-info-card">
+                            <h2>Ready to Test Your Skills?</h2>
+                            <p class="quiz-description">Challenge yourself with questions about HTML, CSS, and JavaScript fundamentals.</p>
+                            
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <i class="fas fa-question-circle"></i>
+                                    <div class="info-details">
+                                        <span class="info-value">8</span>
+                                        <span class="info-label">Questions</span>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div class="info-details">
+                                        <span class="info-value">5</span>
+                                        <span class="info-label">Minutes</span>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div class="info-details">
+                                        <span class="info-value">Track</span>
+                                        <span class="info-label">Progress</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary btn-large btn-start" onclick="startQuiz()">
+                                <span>Start Quiz</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="right-section">
+                        <div class="history-card">
+                            <div class="history-header">
+                                <h3>
+                                    <i class="fas fa-history"></i>
+                                    Quiz History
+                                </h3>
+                                <button class="btn-clear-history" onclick="clearHistory()" id="clearHistoryBtn" style="display: none;">
+                                    <i class="fas fa-trash-alt"></i>
+                                    Clear
+                                </button>
+                            </div>
+                            <div class="history-content" id="historyContent">
+                                <div class="no-history">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <p>No quiz attempts yet</p>
+                                    <span>Start your first quiz to see your results here</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-wrapper">
+                <!-- Header -->
+                <div class="quiz-header">
+                    <div class="header-content">
+                        <div class="quiz-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text">
+                                Question <span id="currentQ">1</span> of <span id="totalQ">8</span>
+                            </div>
+                        </div>
+                        <div class="timer-badge" id="timerBadge">
+                            <i class="fas fa-clock"></i>
+                            <span id="timerDisplay">5:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Area -->
+                <div class="question-area">
+                    <div class="container">
+                        <h2 class="question-text" id="questionText"></h2>
+                        
+                        <div class="options-grid" id="optionsGrid"></div>
+
+                        <div class="navigation-footer">
+                            <button class="btn-secondary" id="prevBtn" onclick="previousQuestion()">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">
+                                Next
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn-primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">
+                                <i class="fas fa-check"></i>
+                                Submit Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="container">
+                <div class="results-content">
+                    <div class="results-icon" id="resultsIcon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    
+                    <h1 class="results-title">Quiz Complete!</h1>
+                    
+                    <div class="score-card">
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                        <div class="score-fraction" id="scoreFraction">0/8 correct</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <i class="fas fa-check-circle stat-icon correct-icon"></i>
+                            <div class="stat-number" id="correctStat">0</div>
+                            <div class="stat-label">Correct</div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-times-circle stat-icon incorrect-icon"></i>
+                            <div class="stat-number" id="incorrectStat">0</div>
+                            <div class="stat-label">Incorrect</div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-stopwatch stat-icon time-icon"></i>
+                            <div class="stat-number" id="timeStat">0:00</div>
+                            <div class="stat-label">Time</div>
+                        </div>
+                    </div>
+
+                    <div class="results-message" id="resultsMessage"></div>
+
+                    <div class="results-actions">
+                        <button class="btn-secondary btn-large" onclick="backToMainMenu()">
+                            <i class="fas fa-home"></i>
+                            Main Menu
+                        </button>
+                        <button class="btn-secondary btn-large" onclick="reviewAnswers()">
+                            <i class="fas fa-list-check"></i>
+                            Review Answers
+                        </button>
+                        <button class="btn-primary btn-large" onclick="restartQuiz()">
+                            <i class="fas fa-redo"></i>
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="reviewScreen" class="screen">
+            <div class="quiz-wrapper">
+                <div class="quiz-header">
+                    <div class="header-content">
+                        <h2 class="review-header-title">
+                            <i class="fas fa-clipboard-check"></i>
+                            Review Your Answers
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="review-area">
+                    <div class="container">
+                        <div id="reviewContent" class="review-content"></div>
+                        
+                        <div class="review-actions">
+                            <button class="btn-secondary btn-large" onclick="backToMainMenu()">
+                                <i class="fas fa-home"></i>
+                                Main Menu
+                            </button>
+                            <button class="btn-primary btn-large" onclick="backToResults()">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- External JS Implemented -->
+        <script src="quiz.js"></script>
+    </body>
+</html>
